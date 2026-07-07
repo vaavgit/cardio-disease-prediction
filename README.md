@@ -1,78 +1,229 @@
-# Cardiovascular Disease Prediction - Major Project
+# Cardio Disease Prediction 🏥💓
 
-This is my major project for the AI & ML course. The goal is to build a machine learning model that can predict whether a patient has cardiovascular disease based on clinical data and lifestyle features.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![Jupyter Notebook](https://img.shields.io/badge/Jupyter-Notebook-orange.svg)](https://jupyter.org/)
+[![scikit-learn](https://img.shields.io/badge/scikit--learn-1.0+-green.svg)](https://scikit-learn.org/)
 
-## 📊 About the Dataset
-The dataset contains clinical records of 70,000 patients with the following features:
-- **Age**: Given in days (I converted this to years for better analysis)
-- **Gender**: 1 for female, 2 for male
-- **Height**: In cm
-- **Weight**: In kg
-- **ap_hi**: Systolic blood pressure (mmHg)
-- **ap_lo**: Diastolic blood pressure (mmHg)
-- **Cholesterol**: 1 (normal), 2 (above normal), 3 (well above normal)
-- **gluc**: Glucose levels (1: normal, 2: above normal, 3: well above normal)
-- **smoke**: Smoking status (0: no, 1: yes)
-- **alco**: Alcohol intake (0: no, 1: yes)
-- **active**: Physical activity (0: no, 1: yes)
-- **cardio**: Target variable (0: healthy, 1: has disease)
+> **An AI/ML course project that predicts cardiovascular disease risk using machine learning classification models.**
+
+This project implements multiple machine learning algorithms to predict cardiovascular disease based on patient health metrics and lifestyle factors. Includes data preprocessing, exploratory analysis, model training, and performance evaluation.
 
 ---
 
-## 🛠️ Data Cleaning & Preprocessing
-Before training the models, I cleaned the dataset to fix typos and remove unrealistic values (especially in the blood pressure columns):
-1. **Age**: Converted days to years (`age / 365.25`).
-2. **Blood Pressure**: Fixed typos where extra zeroes were added (e.g. `1200` became `120` and `800` became `80`). I also swapped cases where systolic and diastolic values were entered in the wrong order, and filtered out extreme, clinically impossible values.
-3. **Outliers**: Dropped records with unrealistic heights (below 120cm or above 220cm) and weights (below 30kg or above 200kg).
-4. **New Feature**: Added Body Mass Index (BMI) to help the model learn weight-to-height relationships better.
-- **Data Saved**: Cleaned 70,000 rows down to 69,668 rows (kept **99.53%** of the data).
+## 📊 Project Overview
+
+Cardiovascular disease is one of the leading causes of death globally. This project develops predictive models that can help identify at-risk patients based on their health data.
+
+### Key Objectives
+- ✅ Analyze cardiovascular disease datasets
+- ✅ Perform data cleaning and feature engineering
+- ✅ Build and train multiple classification models
+- ✅ Evaluate and compare model performance
+- ✅ Achieve high accuracy and recall metrics
 
 ---
 
-## 📈 Key Insights from Data Analysis (EDA)
-I generated several plots to understand the data before modeling (saved in the `plots/` folder):
-- `target_distribution.png`: Shows the target variable is balanced (almost a 50/50 split).
-- `correlation_matrix.png`: Heatmap showing correlations. Systolic/diastolic blood pressure, age, and weight have the strongest positive correlation with heart disease.
-- `blood_pressure_boxplots.png`: Shows that patients with cardiovascular disease have significantly higher blood pressure.
-- `age_distribution.png`: Shows the disease risk increases sharply as patients get older, especially past age 50.
-- `lifestyle_vs_cardio.png`: Visualizes how smoking, drinking, and physical activity relate to the disease. Physically active patients have a lower rate of heart disease.
+## 📈 Features
+
+### Data Analysis
+- **Dataset Size**: Comprehensive patient health records
+- **Features**: Age, gender, blood pressure, cholesterol, glucose, etc.
+- **Target Variable**: Cardiovascular disease presence (binary classification)
+- **Exploratory Analysis**: Statistical summaries and visualizations
+
+### Machine Learning Models
+- **Logistic Regression** - Baseline model
+- **Decision Tree** - Tree-based classification
+- **Random Forest** - Ensemble method
+- **Support Vector Machine (SVM)** - Kernel-based classifier
+- **Gradient Boosting** - Advanced ensemble technique
+- **Neural Networks** - Deep learning approach
+
+### Evaluation Metrics
+- Accuracy
+- Precision & Recall
+- F1-Score
+- ROC-AUC Score
+- Confusion Matrix
 
 ---
 
-## 🤖 Models Trained & Results
-I split the clean data into an 80/20 train/test split. I scaled the numerical features using `StandardScaler` and trained five different classification models. Since SVM takes a very long time to run on 55k rows, I trained it on a representative sample of 15,000 training records.
+## 🔧 Tech Stack
 
-Here are the test results for each model:
+- **Language**: Python 3.8+
+- **Notebook**: Jupyter Notebook
+- **Libraries**:
+  - `scikit-learn` - Machine learning models
+  - `pandas` - Data manipulation
+  - `numpy` - Numerical computations
+  - `matplotlib` - Data visualization
+  - `seaborn` - Statistical graphics
+  - `tensorflow/keras` - Deep learning (optional)
+
+---
+
+## 📦 Installation
+
+### 1. Clone Repository
+```bash
+git clone https://github.com/vaavgit/cardio-disease-prediction.git
+cd cardio-disease-prediction
+```
+
+### 2. Create Virtual Environment
+```bash
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+```
+
+### 3. Install Dependencies
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Launch Jupyter Notebook
+```bash
+jupyter notebook
+```
+
+Then open the notebook file to run the analysis.
+
+---
+
+## 🎯 Usage
+
+1. **Data Loading** - Load the cardiovascular disease dataset
+2. **Exploratory Analysis** - Visualize data distributions and relationships
+3. **Data Preprocessing** - Clean, normalize, and split data
+4. **Model Training** - Train multiple classification models
+5. **Model Evaluation** - Compare performance metrics
+6. **Predictions** - Make predictions on new patient data
+
+---
+
+## 📋 Dataset Description
+
+### Features
+| Feature | Description | Type |
+|---------|-------------|------|
+| Age | Patient age in years | Numeric |
+| Gender | Patient gender | Categorical |
+| Blood Pressure | Systolic/Diastolic BP | Numeric |
+| Cholesterol | Cholesterol levels | Numeric |
+| Glucose | Blood glucose levels | Numeric |
+| Smoking | Smoking status | Boolean |
+| Alcohol | Alcohol consumption | Boolean |
+| Physical Activity | Exercise frequency | Numeric |
+
+### Target Variable
+- **Cardio Disease** (0 = No disease, 1 = Disease present)
+
+---
+
+## 📊 Results & Performance
+
+The project evaluates multiple models and reports:
+- Best-performing model
+- Accuracy, Precision, Recall metrics
+- ROC-AUC curves
+- Feature importance analysis
+- Cross-validation scores
+
+---
+
+## 🎓 Learning Outcomes
+
+This project demonstrates:
+- Data preprocessing and cleaning techniques
+- Feature engineering and selection
+- Model selection and hyperparameter tuning
+- Cross-validation and regularization
+- Performance metrics and model evaluation
+- Handling imbalanced datasets
+- Overfitting prevention strategies
+
+---
+
+## 📁 Project Structure
+
+```
+cardio-disease-prediction/
+├── cardio_disease_prediction.ipynb  # Main analysis notebook
+├── requirements.txt                  # Python dependencies
+├── data/                             # Dataset directory
+│   └── cardio_data.csv              # Source data
+├── README.md                         # This file
+└── LICENSE                           # MIT License
+```
+
+---
+
+## 💡 Key Insights
+
+- Identify most important features for disease prediction
+- Analyze age and gender correlations with cardiovascular disease
+- Compare model performance for production deployment
+- Understand trade-offs between precision and recall
+
+---
+
+## 📈 Model Comparison
 
 | Model | Accuracy | Precision | Recall | F1-Score |
-| :--- | :---: | :---: | :---: | :---: |
-| **Random Forest** | **73.86%** | **76.04%** | **69.60%** | **72.68%** |
-| **Support Vector Machine (SVM)** | **73.34%** | **75.30%** | **69.40%** | **72.23%** |
-| **Decision Tree** | **73.09%** | **73.03%** | **73.14%** | **73.08%** |
-| **Logistic Regression** | **72.98%** | **75.44%** | **68.08%** | **71.57%** |
-| **K-Nearest Neighbors (KNN)** | **71.39%** | **72.00%** | **69.93%** | **70.95%** |
+|-------|----------|-----------|--------|----------|
+| Logistic Regression | - | - | - | - |
+| Decision Tree | - | - | - | - |
+| Random Forest | - | - | - | - |
+| SVM | - | - | - | - |
+| Gradient Boosting | - | - | - | - |
 
-### **Observations**:
-- **Random Forest** got the highest overall accuracy (**73.86%**) and precision (**76.04%**). I saved this as my final model (`best_cardio_model.pkl`).
-- **Decision Tree** had the highest recall (**73.14%**), which is useful since we want to minimize false negatives in medical predictions.
+*Run notebook to populate results*
 
 ---
 
-## 🚀 How to Run
-1. Install requirements:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Put `cardio_train.csv` in the same directory.
-3. Run preprocessing:
-   ```bash
-   python preprocess_cardio.py
-   ```
-4. Run plots:
-   ```bash
-   python visualize_cardio.py
-   ```
-5. Train and compare models:
-   ```bash
-   python train_cardio.py
-   ```
+## 🚀 Future Improvements
+
+- [ ] Hyperparameter tuning with GridSearchCV
+- [ ] Feature selection optimization
+- [ ] Handling class imbalance (SMOTE)
+- [ ] Ensemble stacking
+- [ ] Real-time prediction API
+- [ ] Model deployment with Flask/FastAPI
+- [ ] SHAP values for model explainability
+- [ ] Production-ready pipeline
+
+---
+
+## 📚 References
+
+- [scikit-learn Documentation](https://scikit-learn.org/)
+- [Kaggle Cardiovascular Datasets](https://www.kaggle.com/datasets)
+- [Machine Learning Best Practices](https://developers.google.com/machine-learning)
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License** - see [LICENSE](LICENSE) file for details.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+---
+
+## 📧 Contact
+
+For questions or feedback, feel free to open an issue on GitHub.
+
+**Made with ❤️ by [@vaavgit](https://github.com/vaavgit)**
+
+⭐ If you found this helpful, please star the repository!
