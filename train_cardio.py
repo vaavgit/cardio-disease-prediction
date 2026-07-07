@@ -55,10 +55,10 @@ def main():
     for name, model in models.items():
         print(f"\nTraining {name}...")
         
-        # SVM is computationally expensive on 55,000 samples. 
-        # To avoid hanging/timeouts, we train SVM on a representative subset of 15,000 samples.
+        # SVM is too slow to train on all 55k samples on a local machine.
+        # I'm training it on a random subset of 15k samples so it runs quickly.
         if name == "Support Vector Machine":
-            print("Note: Training SVM on a representative subset of 15,000 samples for performance...")
+            print("Training SVM on a random subset of 15,000 samples to save time...")
             subset_idx = np.random.choice(X_train_scaled.shape[0], size=15000, replace=False)
             X_tr = X_train_scaled[subset_idx]
             y_tr = y_train.iloc[subset_idx]

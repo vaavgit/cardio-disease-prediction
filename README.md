@@ -1,77 +1,78 @@
-# Cardiovascular Disease Prediction
+# Cardiovascular Disease Prediction - Major Project
 
-This repository contains the code, analysis, and models for predicting the presence or absence of cardiovascular disease in patients based on clinical and lifestyle features. This is the Major Project for the AI & ML Course.
+This is my major project for the AI & ML course. The goal is to build a machine learning model that can predict whether a patient has cardiovascular disease based on clinical data and lifestyle features.
 
-## 🏥 Dataset Overview
-The dataset contains 70,000 patient records with 11 features:
-- **Age**: Objective, in days (converted to years for analysis)
-- **Gender**: Categorical (1: female, 2: male)
-- **Height**: Objective, in cm
-- **Weight**: Objective, in kg
-- **Systolic BP (`ap_hi`)**: Examination, mmHg
-- **Diastolic BP (`ap_lo`)**: Examination, mmHg
-- **Cholesterol**: Examination (1: normal, 2: above normal, 3: well above normal)
-- **Glucose (`gluc`)**: Examination (1: normal, 2: above normal, 3: well above normal)
-- **Smoking (`smoke`)**: Subjective, binary (0: no, 1: yes)
-- **Alcohol intake (`alco`)**: Subjective, binary (0: no, 1: yes)
-- **Physical activity (`active`)**: Subjective, binary (0: no, 1: yes)
-- **Cardiovascular Disease (`cardio`)**: Target variable, binary (0: healthy, 1: has disease)
-
----
-
-## 🛠️ Preprocessing and Data Cleaning
-Before training the models, the data was cleaned in `preprocess_cardio.py` using clinical boundaries to handle outliers and measurement typos:
-1. **Age Conversion**: Converted age from days to years.
-2. **BP Outlier Clean**: Corrected typos (e.g. dividing by 10 for trailing zeroes like `1200` to `120`). Swapped reversed blood pressure values (`ap_lo` > `ap_hi`). Filtered systolic BP to $[80, 220]$ and diastolic BP to $[40, 130]$.
-3. **Physical Dimensions**: Dropped extreme height outliers (< 120cm or > 220cm) and weight outliers (< 30kg or > 200kg).
-4. **New Feature**: Calculated Body Mass Index (BMI) using weight and height.
-- **Result**: Preserved **99.53%** of the original rows (69,668 rows remaining), ensuring a very high quality dataset.
+## 📊 About the Dataset
+The dataset contains clinical records of 70,000 patients with the following features:
+- **Age**: Given in days (I converted this to years for better analysis)
+- **Gender**: 1 for female, 2 for male
+- **Height**: In cm
+- **Weight**: In kg
+- **ap_hi**: Systolic blood pressure (mmHg)
+- **ap_lo**: Diastolic blood pressure (mmHg)
+- **Cholesterol**: 1 (normal), 2 (above normal), 3 (well above normal)
+- **gluc**: Glucose levels (1: normal, 2: above normal, 3: well above normal)
+- **smoke**: Smoking status (0: no, 1: yes)
+- **alco**: Alcohol intake (0: no, 1: yes)
+- **active**: Physical activity (0: no, 1: yes)
+- **cardio**: Target variable (0: healthy, 1: has disease)
 
 ---
 
-## 📊 Exploratory Data Analysis & Visualizations
-Exploratory visualizations were generated using `visualize_cardio.py` and saved to the `plots/` folder:
-- `target_distribution.png`: Shows that the classes (cardio vs healthy) are perfectly balanced (~50% each).
-- `correlation_matrix.png`: Heatmap showing correlations. Blood pressure (`ap_hi`, `ap_lo`), `age_years`, and `bmi`/`weight` are the strongest positive correlates with cardiovascular disease.
-- `blood_pressure_boxplots.png`: Patients with cardiovascular disease have significantly higher median systolic and diastolic blood pressure.
-- `age_distribution.png`: Risk increases dramatically with age; the density peaks around 50–60 years for cardio-positive patients.
-- `lifestyle_vs_cardio.png`: Compares prevalence rates across lifestyle factors (smoking, alcohol, activity). Active patients show a lower prevalence of cardiovascular disease.
+## 🛠️ Data Cleaning & Preprocessing
+Before training the models, I cleaned the dataset to fix typos and remove unrealistic values (especially in the blood pressure columns):
+1. **Age**: Converted days to years (`age / 365.25`).
+2. **Blood Pressure**: Fixed typos where extra zeroes were added (e.g. `1200` became `120` and `800` became `80`). I also swapped cases where systolic and diastolic values were entered in the wrong order, and filtered out extreme, clinically impossible values.
+3. **Outliers**: Dropped records with unrealistic heights (below 120cm or above 220cm) and weights (below 30kg or above 200kg).
+4. **New Feature**: Added Body Mass Index (BMI) to help the model learn weight-to-height relationships better.
+- **Data Saved**: Cleaned 70,000 rows down to 69,668 rows (kept **99.53%** of the data).
 
 ---
 
-## 🤖 Models & Evaluation
-We trained and compared 5 classification algorithms in `train_cardio.py`. Since SVM is computationally heavy, it was trained on a representative sample of 15,000 records. All models were evaluated on the same test set (20% of the data):
+## 📈 Key Insights from Data Analysis (EDA)
+I generated several plots to understand the data before modeling (saved in the `plots/` folder):
+- `target_distribution.png`: Shows the target variable is balanced (almost a 50/50 split).
+- `correlation_matrix.png`: Heatmap showing correlations. Systolic/diastolic blood pressure, age, and weight have the strongest positive correlation with heart disease.
+- `blood_pressure_boxplots.png`: Shows that patients with cardiovascular disease have significantly higher blood pressure.
+- `age_distribution.png`: Shows the disease risk increases sharply as patients get older, especially past age 50.
+- `lifestyle_vs_cardio.png`: Visualizes how smoking, drinking, and physical activity relate to the disease. Physically active patients have a lower rate of heart disease.
+
+---
+
+## 🤖 Models Trained & Results
+I split the clean data into an 80/20 train/test split. I scaled the numerical features using `StandardScaler` and trained five different classification models. Since SVM takes a very long time to run on 55k rows, I trained it on a representative sample of 15,000 training records.
+
+Here are the test results for each model:
 
 | Model | Accuracy | Precision | Recall | F1-Score |
 | :--- | :---: | :---: | :---: | :---: |
 | **Random Forest** | **73.86%** | **76.04%** | **69.60%** | **72.68%** |
-| **Support Vector Machine** | **73.34%** | **75.30%** | **69.40%** | **72.23%** |
+| **Support Vector Machine (SVM)** | **73.34%** | **75.30%** | **69.40%** | **72.23%** |
 | **Decision Tree** | **73.09%** | **73.03%** | **73.14%** | **73.08%** |
 | **Logistic Regression** | **72.98%** | **75.44%** | **68.08%** | **71.57%** |
-| **K-Nearest Neighbors** | **71.39%** | **72.00%** | **69.93%** | **70.95%** |
+| **K-Nearest Neighbors (KNN)** | **71.39%** | **72.00%** | **69.93%** | **70.95%** |
 
-### **Key Insights**:
-- **Random Forest** achieved the highest overall accuracy of **73.86%** and the highest precision of **76.04%**.
-- **Decision Tree** provided the highest recall (**73.14%**), which is useful in medical diagnosis where minimizing false negatives is vital.
-- The best performing model (Random Forest) was serialized to `best_cardio_model.pkl`.
+### **Observations**:
+- **Random Forest** got the highest overall accuracy (**73.86%**) and precision (**76.04%**). I saved this as my final model (`best_cardio_model.pkl`).
+- **Decision Tree** had the highest recall (**73.14%**), which is useful since we want to minimize false negatives in medical predictions.
 
 ---
 
-## 🚀 How to Run the Scripts
-1. Activate your virtual environment and install the requirements:
+## 🚀 How to Run
+1. Install requirements:
    ```bash
    pip install -r requirements.txt
    ```
-2. Place the dataset `cardio_train.csv` inside this folder.
+2. Put `cardio_train.csv` in the same directory.
 3. Run preprocessing:
    ```bash
    python preprocess_cardio.py
    ```
-4. Generate visualizations:
+4. Run plots:
    ```bash
    python visualize_cardio.py
    ```
-5. Train models and output comparison:
+5. Train and compare models:
    ```bash
    python train_cardio.py
    ```
